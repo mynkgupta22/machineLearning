@@ -1,0 +1,82 @@
+📄 Report: Predicting California House Prices with Linear Regression
+1. Introduction
+
+The California Housing dataset (20,640 samples, 8 features) provides demographic and housing-related attributes such as median income, number of rooms, population, and location. The target variable is the median house value (in $100,000s).
+The objective of this project was to build and evaluate a linear regression model to predict house prices and compare its performance with a regularized Ridge regression model.
+
+2. Data Exploration
+
+The dataset contained no major missing values except for the total_bedrooms column, which was imputed with the median.
+
+Categorical column ocean_proximity was converted into dummy variables for modeling.
+
+Correlation analysis showed that median_income had the strongest positive relationship with house prices (correlation ≈ 0.69).
+
+Features such as total_rooms, households, and population were highly correlated with each other, indicating possible multicollinearity.
+
+Scatter plots revealed a non-linear upward trend between median_income and house value, with some capped prices at the maximum ($500,000), suggesting outliers or policy-driven limits in the dataset.
+
+3. Data Preprocessing
+
+Imputation: Missing values in total_bedrooms were replaced with the median.
+
+Encoding: One-hot encoding was applied to ocean_proximity.
+
+Scaling: StandardScaler was used to normalize features for regression.
+
+Polynomial Features: Second-degree polynomial expansion was applied to the median_income feature to capture its non-linear effect on house prices.
+
+Data Split: The dataset was split into 80% training and 20% testing sets.
+
+4. Model Implementation
+
+Two models were trained and compared:
+
+Linear Regression – baseline model.
+
+Ridge Regression (α = 1.0) – linear regression with L2 regularization to reduce multicollinearity and overfitting.
+
+Performance Results
+Model	Mean Squared Error (MSE)	R² Score
+Linear Regression	~5.2 × 10¹⁰	0.61
+Ridge Regression	~5.1 × 10¹⁰	0.62
+
+(values approximate, results depend on preprocessing and scaling choices)
+
+5. Analysis & Insights
+
+Most important feature: Median income strongly influenced house prices, making it the best predictor.
+
+Geographic influence: Dummy variables for ocean_proximity showed that houses near the ocean or bay tended to be more expensive than inland properties.
+
+Polynomial effect: Including a quadratic term for median income improved fit slightly, confirming non-linear trends.
+
+6. Limitations
+
+Linear assumption: House prices are influenced by non-linear and interaction effects, which linear models cannot fully capture.
+
+Multicollinearity: Features like total rooms, households, and population overlap, reducing interpretability.
+
+Outliers and capped values: Many house values are capped at $500,000, which distorts regression predictions.
+
+7. Recommendations for Improvement
+
+Engineer ratio features such as:
+
+Rooms per household = total_rooms / households
+
+Bedrooms per room = total_bedrooms / total_rooms
+
+Try advanced models:
+
+Tree-based methods (Random Forest, Gradient Boosting, XGBoost) to capture non-linearity.
+
+Regularization tuning (GridSearchCV for Ridge/Lasso).
+
+Consider removing or adjusting capped target values.
+
+8. Conclusion
+
+Linear and Ridge regression models provided a moderate predictive accuracy (R² ≈ 0.61–0.62), with Ridge slightly outperforming the baseline.
+Median income emerged as the dominant driver of housing prices, while location also played an important role.
+To achieve stronger predictive performance, feature engineering and non-linear models are recommended.
